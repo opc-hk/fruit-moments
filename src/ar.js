@@ -5,7 +5,7 @@ import { saveFile } from './storage.js'
 import { clamp } from './rules.js'
 import { tablePoint } from './plane.js'
 import './camera.css'
-const xrPath = import.meta.env.DEV ? '/node_modules/@8thwall/engine-binary/dist/' : './xr/'
+const xrPath = import.meta.env.DEV ? '/' : './xr/'
 let engine
 function ensureEngine() {
   if (window.XR8?.XrController) return Promise.resolve(window.XR8)
