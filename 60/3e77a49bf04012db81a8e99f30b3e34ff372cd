@@ -1,0 +1,25 @@
+vite.config.js
+  s_d74dd410da697f::t_8a6b0355729e7d 4-6,8
+src/ar.js
+  s_d74dd410da697f::t_7a141ba16e43a1 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "603e77a49bf04012db81a8e99f30b3e34ff372cd",
+  "prompts": {},
+  "sessions": {
+    "s_d74dd410da697f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28743-738e-7dd3-b4e8-4e0e72b8d5f4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "opc-hk <313749666+opc-hk@users.noreply.github.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7a141ba16e43a1": 52,
+    "t_8a6b0355729e7d": 52
+  }
+}
