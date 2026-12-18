@@ -1,0 +1,21 @@
+{
+  "name": "fruit-moments",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "test": "node --test test/*.test.js",
+    "build": "vite build && node tools/postbuild.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@8thwall/engine-binary": "1.0.0",
+    "vite": "7.3.1"
+  }
+}

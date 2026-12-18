@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffe8b4">
+  <meta name="description" content="把水果投进立体果箱，让同样的水果碰在一起！换上照片，和好友玩一局三投救场。">
+  <meta name="referrer" content="no-referrer">
+  <title>果然是你 · 立体水果合成</title>
+  <link href="./assets/logo-C2PEydmm.webp" rel="icon">
+  <script type="module" crossorigin src="./assets/index-C9J5CLUq.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rapier-OnF19VgH.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-LdxBOIur.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DqJuHtQr.css">
+</head>
+<body data-theme="room">
+  <div id="room" aria-hidden="true"></div>
+  <main id="game">
+    <div id="stage">
+      <canvas id="view" aria-label="立体果箱，拖动可旋转观察"></canvas>
+      <div id="sparks" aria-hidden="true"></div>
+    </div>
+    <header>
+      <img class="logo" src="./assets/logo-C2PEydmm.webp" draggable="false" alt="果然是你">
+      <button class="score" data-act="records" aria-label="得分与本机纪录">
+        <svg viewBox="0 0 48 48" id="cup" aria-hidden="true">
+          <defs><linearGradient id="au" x1="0" x2="1" y1="0" y2=".47">
+            <stop stop-color="#ffae00"/><stop offset=".35" stop-color="#fff9ac"/>
+            <stop offset=".66" stop-color="#ffce04"/><stop offset="1" stop-color="#fb8500"/></linearGradient></defs>
+          <g stroke="#dd7100" stroke-width="1.4" fill="url(#au)">
+            <path d="M14 13H3Q3 29 18 29v-4Q8 25 8 17h6zm20 0h11Q45 29 30 29v-4q10 0 10-8h-6Z"/>
+            <path d="M11 10H37Q37 30 27 32L27 38Q36 39 36 44H12Q12 39 21 38V32Q11 30 11 10Z"/>
+            <ellipse cx="24" cy="10.5" rx="13" ry="2.3"/>
+          </g>
+          <path d="M24 15l2.2 4.4 4.9.7-3.55 3.4.85 4.9-4.4-2.3-4.4 2.3.85-4.9-3.55-3.4 4.9-.7Z" fill="#fff9c0" stroke="#ff910b"/>
+          <path d="M24 5V1M18 6l-2-3M30 6l2-3" stroke="#ffa803" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <strong id="score">0</strong>
+      </button>
+      <button data-act="pause" class="round pause" aria-label="暂停与设置"><i data-icon="pause"></i></button>
+    </header>
+    <div id="under">
+      <button data-act="ar" class="status" id="ar"><i data-icon="box"></i>桌面 AR</button>
+      <button id="next" data-act="guide"><span>下一颗</span><img alt="" draggable="false"></button>
+    </div>
+    <div id="labels">
+      <button id="mode" data-act="objective" hidden></button>
+      <button id="meter" data-act="objective" hidden></button>
+    </div>
+    <div id="hotkeys">
+      <div class="rail left">
+        <button data-act="undo" class="mini" aria-label="撤回"><i data-icon="undo"></i><small>3</small></button>
+        <button data-act="shake" class="mini" aria-label="摇匀"><i data-icon="shake"></i><small>1</small></button>
+      </div>
+      <div class="rail right">
+        <button id="look" class="mini" aria-label="按住透视"><i data-icon="eye"></i></button>
+        <button data-act="resetCamera" class="mini" aria-label="视角复位"><i data-icon="aim"></i></button>
+      </div>
+    </div>
+    <div id="danger" hidden></div>
+    <div id="xrTools" hidden></div>
+    <div id="dock">
+      <div id="hintbar"><button data-act="guide" id="hint"><i data-icon="hand"></i><span>滑动瞄准，松手落下</span></button></div>
+      <div id="pad" tabindex="0" role="group" aria-label="投放区，左右滑动控制横向，上下控制远近，松手投放">
+        <canvas id="radar"></canvas>
+        <span class="dir north">后</span><span class="dir south">前</span><span class="dir west">左</span><span class="dir east">右</span>
+        <div id="knob"><b></b><b></b><b></b><b></b></div>
+        <div id="padCover" hidden></div>
+      </div>
+      <div id="foot">
+        <button data-act="photos"><i data-icon="photos"></i>换照片</button>
+        <button data-act="modes"><i data-icon="game"></i>玩法</button>
+        <button data-act="daily"><i data-icon="flag"></i>今日挑战</button>
+      </div>
+    </div>
+  </main>
+  <div id="shade" hidden>
+    <section id="page" role="dialog" aria-modal="true" aria-labelledby="heading" tabindex="-1"></section>
+  </div>
+  <div id="note" role="status" hidden></div>
+  <div id="loading">
+    <img src="./assets/logo-C2PEydmm.webp" alt="果然是你">
+    <div class="spinner"></div><b id="loadText">正在装满果箱…</b>
+    <button hidden id="reload" class="primary" onclick="location.reload()">重新加载</button>
+    <noscript>打开 JavaScript 后再来玩吧。</noscript>
+  </div>
+  <script>window.slowTimer=setTimeout(function(){document.getElementById('loadText').textContent='加载较慢，请检查网络后重试';document.getElementById('reload').hidden=false},22000)</script>
+</body>
+</html>

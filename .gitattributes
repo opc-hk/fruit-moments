@@ -1,0 +1,5 @@
+docs/xr/** -text -diff
+docs/assets/** -text -diff
+docs/licenses.txt -text -diff
+src/layouts.json -diff
+assets/*.webp binary
