@@ -1,0 +1,149 @@
+src/plane.js
+  s_d74dd410da697f::t_dd80eb9747b572 1-31
+src/physics.js
+  s_d74dd410da697f::t_32b8438e1f2d26 23-28,57,138-151,154
+  s_d74dd410da697f::t_def8b30e3e4d26 1-22,29-56,58-137,152-153,155-375,381-410
+  s_d74dd410da697f::t_8edec3da2a926c 376-380
+tools/bake.mjs
+  s_d74dd410da697f::t_c925a0d0a49a0d 67-76
+  s_d74dd410da697f::t_c9acdab799a443 1-66
+src/icons.js
+  s_d74dd410da697f::t_aa60565b7e3d23 1-37
+.gitattributes
+  s_d74dd410da697f::t_cf83f15f8e4271 1-5
+index.html
+  s_d74dd410da697f::t_616ffdef2c9f57 1-87
+src/menus.js
+  s_d74dd410da697f::t_fd68513281deb0 1-383
+tools/postbuild.mjs
+  s_d74dd410da697f::t_02b82863b3d47b 26
+  s_d74dd410da697f::t_65190a0636130c 1-25,27-33
+tools/worker.js
+  s_d74dd410da697f::t_cb6f7de7e8af86 4
+  s_d74dd410da697f::t_a036b8fce9ebd0 1-3,5-38
+README.md
+  s_d74dd410da697f::t_4c9cad9fa034ba 1-46
+src/juice.js
+  s_d74dd410da697f::t_bd88f19f56a4e4 1-62
+src/materials.js
+  s_d74dd410da697f::t_2084523d0e6045 1-41,43-121
+  s_d74dd410da697f::t_02873bb9d91fc6 42
+src/workshop.js
+  s_d74dd410da697f::t_22df26fa0222c3 1-231
+src/game.css
+  s_d74dd410da697f::t_e2677f708c1bb4 1-141
+vite.config.js
+  s_d74dd410da697f::t_13f4c66aa0fe3a 1-14
+src/art.js
+  s_d74dd410da697f::t_da379aa7807d6a 1-59
+test/physics.test.js
+  s_d74dd410da697f::t_997a16c53d7822 1-148
+src/storage.js
+  s_d74dd410da697f::t_06ff95ccaf1c3c 1,52
+  s_d74dd410da697f::t_403750eaf2a073 2-51,53-135
+docs/index.html
+  s_d74dd410da697f::t_e02c333d0124a4 1-89
+src/rules.js
+  s_d74dd410da697f::t_ce6666386892b1 1-100
+src/controls.js
+  s_d74dd410da697f::t_f99ec9bb8a0ea0 23,37,91-93
+  s_d74dd410da697f::t_3edf00c98c8a60 1-22,24-36,38-90,94-185
+src/main.js
+  s_d74dd410da697f::t_3f9e3a99a83462 1,3,5-6,8-106,109-183,185-327,329-413,415-492,497-504,509-515
+  s_d74dd410da697f::t_ca095fdbda91f3 184,328,505-507
+  s_d74dd410da697f::t_8db27b6c263fd6 107-108,414
+  s_d74dd410da697f::t_b4e4beb0f96e86 2,4,7,493-496,508
+src/ar.js
+  s_d74dd410da697f::t_d8a3f90e996c57 1-298
+.gitignore
+  s_d74dd410da697f::t_30bd53007c238e 1-8
+src/crate.js
+  s_d74dd410da697f::t_cc88fe53d81d97 51,80
+  s_d74dd410da697f::t_34795857047eca 1-50,52-79,81-100
+src/camera.css
+  s_d74dd410da697f::t_877761a94c85c1 1-8
+src/sheets.css
+  s_d74dd410da697f::t_d65a7045033188 1-145
+src/ui.js
+  s_d74dd410da697f::t_550099679464c3 1-65
+src/flat.js
+  s_d74dd410da697f::t_72a537ad1c5ae0 1-88
+src/sharing.js
+  s_d74dd410da697f::t_307fbf2032bc41 1-108
+src/view.js
+  s_d74dd410da697f::t_2c4b3fe6217fca 182-233
+  s_d74dd410da697f::t_cd3bf43d749552 1-71,73-165,167-181,234-235
+  s_d74dd410da697f::t_22759a62138de2 72,166
+package.json
+  s_d74dd410da697f::t_ddc15f96c865cd 1-21
+docs/sw.js
+  s_d74dd410da697f::t_e02c333d0124a4 1-38
+package-lock.json
+  s_d74dd410da697f::t_30f9c7377714b5 1-1449
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "412e379819a2d4047c46761a09d73c8585abe46d",
+  "prompts": {},
+  "sessions": {
+    "s_d74dd410da697f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28743-738e-7dd3-b4e8-4e0e72b8d5f4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "opc-hk <313749666+opc-hk@users.noreply.github.com>"
+    }
+  },
+  "trace_turns": {
+    "t_02873bb9d91fc6": 52,
+    "t_02b82863b3d47b": 52,
+    "t_06ff95ccaf1c3c": 52,
+    "t_13f4c66aa0fe3a": 52,
+    "t_2084523d0e6045": 52,
+    "t_22759a62138de2": 52,
+    "t_22df26fa0222c3": 52,
+    "t_2c4b3fe6217fca": 52,
+    "t_307fbf2032bc41": 52,
+    "t_30bd53007c238e": 52,
+    "t_32b8438e1f2d26": 52,
+    "t_34795857047eca": 52,
+    "t_3edf00c98c8a60": 52,
+    "t_3f9e3a99a83462": 52,
+    "t_403750eaf2a073": 52,
+    "t_4c9cad9fa034ba": 52,
+    "t_550099679464c3": 52,
+    "t_616ffdef2c9f57": 52,
+    "t_65190a0636130c": 52,
+    "t_72a537ad1c5ae0": 52,
+    "t_877761a94c85c1": 52,
+    "t_8db27b6c263fd6": 52,
+    "t_8edec3da2a926c": 52,
+    "t_997a16c53d7822": 52,
+    "t_a036b8fce9ebd0": 52,
+    "t_aa60565b7e3d23": 52,
+    "t_b4e4beb0f96e86": 52,
+    "t_bd88f19f56a4e4": 52,
+    "t_c925a0d0a49a0d": 52,
+    "t_c98c5eff1dd578": 52,
+    "t_c9acdab799a443": 52,
+    "t_ca095fdbda91f3": 52,
+    "t_cb6f7de7e8af86": 52,
+    "t_cc88fe53d81d97": 52,
+    "t_cd3bf43d749552": 52,
+    "t_ce6666386892b1": 52,
+    "t_cf83f15f8e4271": 52,
+    "t_d65a7045033188": 52,
+    "t_d8a3f90e996c57": 52,
+    "t_da379aa7807d6a": 52,
+    "t_dd80eb9747b572": 52,
+    "t_ddc15f96c865cd": 52,
+    "t_def8b30e3e4d26": 52,
+    "t_e02c333d0124a4": 52,
+    "t_e2677f708c1bb4": 52,
+    "t_f99ec9bb8a0ea0": 52,
+    "t_fbb7c18f093b73": 52,
+    "t_fd68513281deb0": 52
+  }
+}
