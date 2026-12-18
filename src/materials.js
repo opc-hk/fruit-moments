@@ -1,6 +1,7 @@
 import * as T from 'three'
-import {canvas,gradient} from './art.js'
-const vtx=/* glsl */`
+import { canvas, gradient } from './art.js'
+import { roundPath } from './canvas.js'
+const vtx = /* glsl */ `
 varying vec3 viewDir;
 varying vec3 nView;
 varying vec3 localN;
@@ -13,7 +14,7 @@ void main(){
   st=uv;
   gl_Position=projectionMatrix*p;
 }`
-const common=/* glsl */`
+const common = /* glsl */ `
 varying vec3 viewDir;
 varying vec3 nView;
 varying vec3 localN;
@@ -24,7 +25,7 @@ float band(float value,float centre,float size){
 float spec(vec3 n, vec3 l, float p){
   return pow(max(dot(n,normalize(l)),0.),p);
 }`
-const lacquerFrag=/* glsl */`
+const lacquerFrag = /* glsl */ `
 uniform vec3 paint;
 uniform float shine;
 void main(){
@@ -42,7 +43,7 @@ void main(){
   c+=shine*(rim*.22+window*.45+stripe*.24+hi*.67+.26*pow(max(0.,side),5.));
   gl_FragColor=vec4(c,1.);
 }`
-const fruitFrag=/* glsl */`
+const fruitFrag = /* glsl */ `
 uniform sampler2D art;
 uniform vec3 base;
 uniform float photo;
@@ -64,7 +65,7 @@ void main(){
   c+=photo*(.27*spec(n,vec3(-.48,.64,.63),72.)-.09*pow(1.-ndv,1.6));
   gl_FragColor=vec4(c,fade);
 }`
-const glassFrag=/* glsl */`
+const glassFrag = /* glsl */ `
 void main(){
   vec3 n=normalize(nView);
   float face=abs(dot(normalize(viewDir),n));
@@ -77,45 +78,93 @@ void main(){
   vec3 c=mix(vec3(.66,1.,.96),vec3(1.,1.,.96),min(1.,edge+line+.2));
   gl_FragColor=vec4(c,a);
 }`
-export const tex=c=>{
-  const t=new T.CanvasTexture(c)
-  t.colorSpace=T.NoColorSpace
+export const tex = (c) => {
+  const t = new T.CanvasTexture(c)
+  t.colorSpace = T.NoColorSpace
   return t
 }
-const color=s=>new T.Color(s).convertLinearToSRGB()
-const shader=(fragmentShader,uniforms={},options={})=>new T.ShaderMaterial({
-  uniforms:Object.fromEntries(Object.entries(uniforms).map(([k,v])=>[k,{value:v}])),
-  vertexShader:vtx,fragmentShader:common+fragmentShader,...options
-})
-export function lacquer(col,shine=1){
-  return shader(lacquerFrag,{paint:color(col),shine})
+const color = (s) => new T.Color(s).convertLinearToSRGB()
+const shader = (fragmentShader, uniforms = {}, options = {}) =>
+  new T.ShaderMaterial({
+    uniforms: Object.fromEntries(Object.entries(uniforms).map(([k, v]) => [k, { value: v }])),
+    vertexShader: vtx,
+    fragmentShader: common + fragmentShader,
+    ...options,
+  })
+export function lacquer(col, shine = 1) {
+  return shader(lacquerFrag, { paint: color(col), shine })
 }
-export function fruitSkin(map,c,photo){
-  return shader(fruitFrag,{art:map,base:color(c),photo:photo?1:0,fade:1,blocked:0})
+export function fruitSkin(map, c, photo) {
+  return shader(fruitFrag, { art: map, base: color(c), photo: photo ? 1 : 0, fade: 1, blocked: 0 })
 }
-export const glass=()=>shader(glassFrag,{},{
-  side:T.DoubleSide,transparent:true,depthWrite:false,forceSinglePass:true
-})
-export function shadowTexture(){
-  const im=gradient([[0,'rgba(79,31,14,.87)'],[.43,'rgba(91,42,24,.52)'],[.77,'rgba(91,42,20,.14)'],[1,'rgba(94,39,10,0)']])
-  const t=tex(im);t.colorSpace=T.SRGBColorSpace
+export const glass = () =>
+  shader(
+    glassFrag,
+    {},
+    {
+      side: T.DoubleSide,
+      transparent: true,
+      depthWrite: false,
+      forceSinglePass: true,
+    }
+  )
+export function shadowTexture() {
+  const im = gradient([
+    [0, 'rgba(79,31,14,.87)'],
+    [0.43, 'rgba(91,42,24,.52)'],
+    [0.77, 'rgba(91,42,20,.14)'],
+    [1, 'rgba(94,39,10,0)'],
+  ])
+  const t = tex(im)
+  t.colorSpace = T.SRGBColorSpace
   return t
 }
-export function contactTexture(){
-  const c=canvas(512,384),t=c.getContext('2d')
-  t.shadowBlur=29;t.shadowColor='rgba(50,14,4,.85)'
-  t.shadowOffsetY=15;t.fillStyle='#4a1608'
-  t.beginPath();t.roundRect(70,55,372,256,35);t.fill()
-  const map=tex(c);map.colorSpace=T.SRGBColorSpace
+export function contactTexture() {
+  const c = canvas(512, 384),
+    t = c.getContext('2d')
+  t.shadowBlur = 29
+  t.shadowColor = 'rgba(50,14,4,.85)'
+  t.shadowOffsetY = 15
+  t.fillStyle = '#4a1608'
+  roundPath(t, 70, 55, 372, 256, 35)
+  t.fill()
+  const map = tex(c)
+  map.colorSpace = T.SRGBColorSpace
   return map
 }
-export function ringTexture(){
-  const c=canvas(320),t=c.getContext('2d')
-  for(const [w,c,b] of [[16,'#ffac09',28],[11,'#ffdf2b',13],[7,'#fff',4]]){
-    t.shadowBlur=b;t.shadowColor='#ffb702'
-    t.strokeStyle=c;t.lineWidth=w
-    t.beginPath();t.arc(160,160,124,0,Math.PI*2);t.stroke()
+export function ringTexture() {
+  const c = canvas(320),
+    t = c.getContext('2d')
+  for (const [w, c, b] of [
+    [16, '#ffac09', 28],
+    [11, '#ffdf2b', 13],
+    [7, '#fff', 4],
+  ]) {
+    t.shadowBlur = b
+    t.shadowColor = '#ffb702'
+    t.strokeStyle = c
+    t.lineWidth = w
+    t.beginPath()
+    t.arc(160, 160, 124, 0, Math.PI * 2)
+    t.stroke()
   }
-  const map=tex(c);map.colorSpace=T.SRGBColorSpace
+  t.shadowColor = '#ffb500'
+  t.shadowBlur = 12
+  t.fillStyle = '#ffffe7'
+  for (const [x, y, r] of [
+    [48, 66, 22],
+    [269, 231, 17],
+    [259, 48, 9],
+  ]) {
+    t.beginPath()
+    t.moveTo(x, y - r)
+    t.quadraticCurveTo(x + 3, y - 3, x + r, y)
+    t.quadraticCurveTo(x + 3, y + 3, x, y + r)
+    t.quadraticCurveTo(x - 3, y + 3, x - r, y)
+    t.quadraticCurveTo(x - 3, y - 3, x, y - r)
+    t.fill()
+  }
+  const map = tex(c)
+  map.colorSpace = T.SRGBColorSpace
   return map
 }

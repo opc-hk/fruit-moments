@@ -1,7 +1,7 @@
 const prefix='fruit-moments-static-'
-const current=prefix+'5874c1b58289'
+const current=prefix+'3ab5aba0ea52'
 const base=self.registration.scope
-const list=["index.html","licenses.txt","assets/ar-D5WCDt2t.css","assets/ar-Dan3wALI.js","assets/bg-CdRJTGuU.webp","assets/browser-CqDbEFy1.js","assets/flat-BgNVrG1H.js","assets/fruit-BJFuiGhb.webp","assets/index-C9J5CLUq.js","assets/index-DqJuHtQr.css","assets/logo-C2PEydmm.webp","assets/rapier-OnF19VgH.js","assets/room-Cs-ks7Az.webp","assets/three-LdxBOIur.js"]
+const list=["index.html","licenses.txt","assets/ar-1Jp5_Mo6.js","assets/ar-D5WCDt2t.css","assets/bg-CdRJTGuU.webp","assets/browser-CqDbEFy1.js","assets/flat-B0tcofBd.js","assets/fruit-BJFuiGhb.webp","assets/index-607smCbX.css","assets/index-QcQicJe0.js","assets/logo-C2PEydmm.webp","assets/rapier-OnF19VgH.js","assets/room-Cs-ks7Az.webp","assets/three-LdxBOIur.js"]
 const files=new Set(list.map(path=>new URL(path,base).href))
 const entry=new URL('index.html',base).href
 self.addEventListener('install',event=>{
